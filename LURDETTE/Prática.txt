@@ -1,0 +1,447 @@
+Prática
+
+1. Selecione todos os registros da tabela EMPRESTIMO, com todas as colunas
+
+select*from aula_db.emprestimo
+
+2. Selecione o código e nome, quantidade de empréstimos do usuário 2. 
+	
+"Bruno Souza"	"Rua B, 456"	"02000-000"
+
+3. Selecione a data(exiba a coluna com o nome “Data de Empréstimo”) do último empréstimo
+realizado.
+
+"2025-02-10 00:00:00"
+
+4. Selecione o código e quantidade de empréstimos de cada biblioteca.
+
+Biblioteca 1 "Biblioteca Central" → 6 empréstimos
+Biblioteca 2 "Biblioteca Tecnológica"→ 8 empréstimos
+Biblioteca 3 "Biblioteca Universitária" → 6 empréstimos
+
+5. Selecione o código e quantidade de reservas de cada biblioteca.
+
+Biblioteca 1 (Biblioteca Central) tem 9 reservas.
+Biblioteca 2 (Biblioteca Tecnológica) tem 6 reservas.
+Biblioteca 3 (Biblioteca Universitária) não possui reservas.
+
+6. Conte a quantidade de empréstimos de 2018.
+
+0
+
+7.Selecione o código, nome e quantidade de reservas de todos os usuários
+
+SELECT u.codusu, u.nomusu, COUNT(r.codres) AS qtd_reservas
+FROM aula_db.usuario u
+LEFT JOIN aula_db.reserva r ON u.codusu = r.codusu
+GROUP BY u.codusu, u.nomusu;
+"Igor Fernandes"	1
+"Carlos Lima"		2
+"Eduardo Alves"		2
+"Daniela Rocha"		2
+"Juliana Gomes"		1
+"Fernanda Costa"	1
+"Bruno Souza"		2
+"Gustavo Pereira"	1
+"Ana Silva"		2
+"Helena Martins"	1
+
+8.Selecione somente os usuários com duas ou mais reservas.
+
+"Carlos Lima"	2
+"Eduardo Alves"	2
+"Daniela Rocha"	2
+"Bruno Souza"	2
+"Ana Silva"	2
+
+9.Qual o título do livro com o maior número de empréstimos?
+
+SELECT l.titliv, COUNT(e.codemp) AS total
+FROM aula_db.livro l
+JOIN aula_db.emprestimo e ON l.codliv = e.codliv
+GROUP BY l.titliv
+ORDER BY total DESC
+LIMIT 1;
+
+10.Qual o nome do usuário com o maior número de reservas?
+
+"Bruno Souza"	2
+"Ana Silva"	2
+"Daniela Rocha"	2
+"Carlos Lima"	2
+"Eduardo Alves"	2
+
+11.Quais titulos dos livros da biblioteca 1 já foram emprestados pelo usuário 3?
+
+não pegou nenhum livro
+
+12. Em que cidade se encontra o livro 3?
+
+São Miguel do Oeste
+
+13 Selecione o código e nome do usuário que possui empréstimos em 2025 ou reservas em 2025, na 
+biblioteca 1. 
+
+4	"Daniela Rocha"
+9	"Igor Fernandes"
+3	"Carlos Lima"
+2	"Bruno Souza"
+8	"Helena Martins"
+5	"Eduardo Alves"
+6	"Fernanda Costa"
+1	"Ana Silva"
+7	"Gustavo Pereira"
+
+14 Selecione o código e nome do usuário que possui empréstimos em 2025 e não possui reservas em 
+2025, na biblioteca 1.
+
+
+
+2       Bruno Souza
+
+15 Selecione os dados de empréstimo de cada usuário. Liste todas as colunas da tabela empréstimo e 
+todas as colunas da tabela usuário. Coloque em ordem de nome de usuário e data de 
+empréstimo.
+
+SELECT e.*, u.*
+FROM aula_db.emprestimo e
+JOIN aula_db.usuario u ON e.codusu = u.codusu
+ORDER BY u.nomusu, e.datemp;
+
+
+1      | 1      | 5      | 2025-01-10   | 1      | Ana Silva    | Rua A,123  | 01000-000
+11     | 1      | 6      | 2025-02-01   | 1      | Ana Silva    | Rua A,123  | 01000-000
+2      | 2      | 10     | 2025-01-11   | 2      | Bruno Souza  | Rua B,456  | 02000-000
+12     | 2      | 7      | 2025-02-02   | 2      | Bruno Souza  | Rua B,456  | 02000-000
+
+16 Conte o número de empréstimos diários e calcule a média diária de empréstimos por biblioteca
+
+SELECT 
+    l.codbib,
+    DATE(e.datemp) AS data,
+    COUNT(*) AS total_diario,
+    AVG(COUNT(*)) OVER (PARTITION BY l.codbib) AS media_por_biblioteca
+FROM aula_db.emprestimo e
+JOIN aula_db.livro l ON e.codliv = l.codliv
+GROUP BY l.codbib, DATE(e.datemp);
+
+
+
+  Datas com empréstimos: 2025-01-10, 2025-01-11, 2025-02-01, 2025-02-02, 2025-02-03, 2025-02-04, 2025-02-05
+Total diário varia entre 1 por dia
+Média diária = 1 (porque sempre 1 empréstimo por dia)
+
+17 Conte quantos emprestimos foi realizado do Livro com titulo: Banco de Dados Relacionais	
+
+SELECT COUNT(*) AS total_emprestimos
+FROM aula_db.emprestimo e
+JOIN aula_db.livro l ON e.codliv = l.codliv
+WHERE l.titliv = 'Banco de Dados Relacionais';
+
+0
+
+18 Calcule a Média de emprestimos realizados no dia 10/02/2025;
+
+SELECT COUNT(*) AS total_emprestimos
+FROM aula_db.emprestimo
+WHERE DATE(datemp) = '2025-02-10';
+
+1
+
+19 Liste todos os titulos dos livros emprestados no dia 11/01/2025; 
+
+SELECT l.titliv
+FROM aula_db.emprestimo e
+JOIN aula_db.livro l ON e.codliv = l.codliv
+WHERE DATE(e.datemp) = '2025-01-11';
+
+Programação em C
+
+20 Quais os titulos dos livros emprestados pela Helena Martins?
+
+SELECT l.titliv
+FROM aula_db.emprestimo e
+JOIN aula_db.livro l ON e.codliv = l.codliv
+JOIN aula_db.usuario u ON e.codusu = u.codusu
+WHERE u.nomusu = 'Helena Martins';
+
+Padrões de Projeto e JavaScript Avançado
+
+21 Quantos emprestimos o Bruno Souza já realizou? 
+
+SELECT COUNT(*) AS total_emprestimos
+FROM aula_db.emprestimo e
+JOIN aula_db.usuario u ON e.codusu = u.codusu
+WHERE u.nomusu = 'Bruno Souza';
+
+2
+
+22 Qual o nome do usuário que emprestou o Livro Cloud Computing? 
+
+SELECT u.nomusu
+FROM aula_db.emprestimo e
+JOIN aula_db.usuario u ON e.codusu = u.codusu
+JOIN aula_db.livro l ON e.codliv = l.codliv
+WHERE l.titliv = 'Cloud Computing';
+
+Daniela Rocha
+
+23 Qual data teve maior volume de reservas? Se haver empate liste todas
+
+SELECT datres, COUNT(*) AS total_reservas
+FROM aula_db.reserva
+GROUP BY datres
+HAVING COUNT(*) = (
+    SELECT MAX(qtd)
+    FROM (
+        SELECT COUNT(*) AS qtd
+        FROM aula_db.reserva
+        GROUP BY datres
+    ) sub
+)
+ORDER BY datres;
+
+2025-03-01  | 1
+2025-03-02  | 1
+2025-03-03  | 1
+2025-03-04  | 1
+2025-03-05  | 1
+2025-03-06  | 1
+2025-03-07  | 1
+2025-03-08  | 1
+2025-03-09  | 1
+2025-03-10  | 1
+2025-03-11  | 1
+2025-03-12  | 1
+2025-03-13  | 1
+2025-03-14  | 1
+2025-03-15  | 1
+
+24 Qual o titulo do livro reservado pela usuária Fernanda Costa? 
+
+SELECT l.codliv, l.titliv
+FROM aula_db.reserva r
+JOIN aula_db.usuario u ON r.codusu = u.codusu
+JOIN aula_db.livro l ON r.codliv = l.codliv
+WHERE u.nomusu = 'Fernanda Costa';
+
+Redes de Computadores
+
+25 Quantas reservas o usuario Gustavo Pereira fez? 
+
+SELECT COUNT(*) AS total_reservas
+FROM aula_db.reserva
+WHERE codusu = 7;
+
+1
+
+26 Qual é o titulo do Livro mais reservado? 
+
+SELECT l.titliv, COUNT(r.codres) AS total_reservas
+FROM aula_db.livro l
+LEFT JOIN aula_db.reserva r ON l.codliv = r.codliv
+GROUP BY l.titliv
+ORDER BY total_reservas DESC;
+
+"Programação em Python"
+"Engenharia de Software"
+"React.js Essencial"
+"Estruturas de Dados"
+"JavaScript Avançado"
+"Sistemas Operacionais"
+"Node.js na Prática"
+"HTML e CSS"
+"Programação em C++"
+"Algoritmos e Lógica de Programação"
+"Programação em C"
+"Desenvolvimento Web"
+"Programação em Java"
+"Redes de Computadores"
+"Banco de Dados Relacionais"
+
+27 Qual o nome da Biblioteca com maior numero de reservas?
+
+SELECT l.titliv, COUNT(r.codres) AS total_reservas
+FROM aula_db.livro l
+LEFT JOIN aula_db.reserva r ON l.codliv = r.codliv
+GROUP BY l.titliv
+ORDER BY total_reservas DESC;
+
+Biblioteca Central
+
+28 Qual o nome da Biblioteca com maior numero de Emprestimos? 
+
+SELECT b.nombib, COUNT(r.codres) AS total_reservas
+FROM aula_db.biblioteca b
+JOIN aula_db.livro l ON b.codbib = l.codbib
+JOIN aula_db.reserva r ON l.codliv = r.codliv
+GROUP BY b.nombib
+ORDER BY total_reservas DESC
+LIMIT 1;
+
+"Biblioteca Central"
+
+29 Quais os titulos dos Livros que estão alocados na Biblioteca Central? 
+
+SELECT titliv
+FROM aula_db.livro
+
+"Introdução à Programação"
+"Algoritmos e Lógica de Programação"
+"Estruturas de Dados"
+"Banco de Dados Relacionais"
+"Engenharia de Software"
+"Sistemas Operacionais"
+"Redes de Computadores"
+"Programação em Python"
+"Programação em Java"
+"Programação em C"
+"Programação em C++"
+"Desenvolvimento Web"
+"HTML e CSS"
+"JavaScript Avançado"
+"Node.js na Prática"
+"React.js Essencial"
+"Angular Completo"
+"APIs RESTful"
+"Microserviços"
+"Cloud Computing"
+"Computação em Nuvem AWS"
+"Docker e Containers"
+"Kubernetes"
+"DevOps na Prática"
+"Segurança da Informação"
+"Criptografia"
+"Inteligência Artificial"
+"Machine Learning"
+"Deep Learning"
+"Ciência de Dados"
+"Big Data"
+"Data Mining"
+"Visualização de Dados"
+"Python para Data Science"
+"R para Estatística"
+"Testes de Software"
+"Qualidade de Software"
+"UML e Modelagem"
+"Arquitetura de Software"
+"Padrões de Projeto"
+"Scrum e Metodologias Ágeis"
+"Git e Controle de Versão"
+"Linux para Desenvolvedores"
+"Shell Script"
+"Programação Funcional"
+"Programação Orientada a Objetos"
+"Desenvolvimento Mobile"
+"Android Development"
+"iOS Development"
+"Internet das Coisas"
+
+30 Quais os titulos dos Livros que estão alocados na Biblioteca Tecnológica? 
+
+SELECT titliv
+FROM aula_db.livro
+WHERE codbib = 2;
+
+
+"Programação em C++"
+"Desenvolvimento Web"
+"HTML e CSS"
+"JavaScript Avançado"
+"Node.js na Prática"
+"React.js Essencial"
+"Angular Completo"
+"APIs RESTful"
+"Microserviços"
+"Cloud Computing"
+"Computação em Nuvem AWS"
+"Docker e Containers"
+"Kubernetes"
+"DevOps na Prática"
+"Segurança da Informação"
+
+31 Qual o nome dos usuários que emprestaram livros da Biblioteca Universitária?
+
+SELECT DISTINCT u.nomusu
+FROM aula_db.emprestimo e
+JOIN aula_db.usuario u ON e.codusu = u.codusu
+JOIN aula_db.livro l ON e.codliv = l.codliv
+WHERE l.codbib = 3;
+
+"Fernanda Costa"
+"Gustavo Pereira"
+"Helena Martins"
+"Igor Fernandes"
+"Juliana Gomes"
+
+32 Quais são os titulos dos livros que foram reservados no dia 10/03/2025 
+
+SELECT l.titliv
+FROM aula_db.reserva r
+JOIN aula_db.livro l ON r.codliv = l.codliv
+WHERE r.datres = '2025-03-10';
+
+Programação em C++
+
+33 Qual é o titulo do livro que foi emprestado no dia 09/02/2025?
+
+SELECT l.titliv
+FROM aula_db.emprestimo e
+JOIN aula_db.livro l ON e.codliv = l.codliv
+WHERE e.datemp = '2025-02-09';
+
+React.js Essencial
+
+34  Quais são os titulos dos top 2 de livros emprestados?
+
+SELECT l.titliv, COUNT(e.codemp) AS total_emprestimos
+FROM aula_db.emprestimo e
+JOIN aula_db.livro l ON e.codliv = l.codliv
+GROUP BY l.titliv
+ORDER BY total_emprestimos DESC
+LIMIT 2;
+
+"Desenvolvimento Web"
+"HTML e CSS"
+
+35 Quais são os titulos dos top 2 de livros reservados? 
+
+SELECT l.titliv, COUNT(r.codres) AS total_reservas
+FROM aula_db.reserva r
+JOIN aula_db.livro l ON r.codliv = l.codliv
+GROUP BY l.titliv
+ORDER BY total_reservas DESC
+LIMIT 2;
+
+"Desenvolvimento Web"
+"HTML e CSS"
+
+36 Quantos usuários fizeram emprestimos na Biblioteca Central? 
+
+SELECT COUNT(DISTINCT e.codusu) AS total_usuarios
+FROM aula_db.emprestimo e
+JOIN aula_db.livro l ON e.codliv = l.codliv
+WHERE l.codbib = 1;
+
+4
+
+37 Quantos usuários fizeram reservas na Biblioteca Tecnológica?
+
+SELECT COUNT(DISTINCT r.codusu) AS total_usuarios
+FROM aula_db.reserva r
+JOIN aula_db.livro l ON r.codliv = l.codliv
+WHERE l.codbib = 2;
+
+6
+
+38 Quantos livros tem nos acervos de cada biblioteca? (Liste a bibliteca e a 
+quantidade de livros de cada uma delas) 
+
+SELECT b.nombib, COUNT(l.codliv) AS total_livros
+FROM aula_db.biblioteca b
+JOIN aula_db.livro l ON b.codbib = l.codbib
+GROUP BY b.nombib;
+
+"Biblioteca Universitária"	25
+"Biblioteca Tecnológica"	15
+"Biblioteca Central"	10

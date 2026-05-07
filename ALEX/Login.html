@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Login Premium</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #272727 0%, lightblue, #e0e0e0 100%);
+        }
+
+        .login-card {
+            background: rgba(207, 204, 238, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+
+        h2 { color: #333; margin-bottom: 25px; font-size: 1.8rem; }
+
+        .input-group { text-align: left; margin-bottom: 15px; position: relative; }
+
+        label { display: block; margin-bottom: 5px; color: #666; font-size: 0.9rem; font-weight: 600; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        input:focus { border-color: #04145a; box-shadow: 0 0 8px rgba(4, 20, 90, 0.1); }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .mensagem-erro {
+            color: #ff4d4d;
+            font-size: 0.75rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .mensagem-erro.show { display: block; }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #000000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover { background: #00178b; transform: translateY(-2px); }
+
+        .mensagem-sucesso {
+            display: none;
+            background: #e6fffa;
+            color: #13b63c;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border: 1px solid #b605b6;
+        }
+
+        .mensagem-sucesso.show { display: block; }
+        
+        #mensagemErroGeral { color: #00188f; font-size: 0.85rem; margin-bottom: 15px; min-height: 1.2em; }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>Bem-vindo</h2>
+    <div id="mensagemErroGeral"></div>
+    
+    <form id="formulario">
+        <div class="input-group">
+            <label for="usuario">E-mail</label>
+            <input type="text" id="usuario" placeholder="Gmail, Hotmail, Yahoo..." autocomplete="off">
+            <div class="mensagem-erro" id="erroUsuario"></div>
+        </div>
+
+        <div class="input-group">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" placeholder="••••••••">
+            <i class="fa-regular fa-eye toggle-password" id="btn-olho"></i>
+            <div class="mensagem-erro" id="erroSenha"></div>
+        </div>
+
+        <button type="submit">Continuar</button>
+        <div class="mensagem-sucesso" id="sucesso">Login realizado com sucesso! : ]</div>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById("formulario");
+    const inputUser = document.getElementById("usuario");
+    const inputPass = document.getElementById("senha");
+    const btnOlho = document.getElementById("btn-olho");
+    const erroU = document.getElementById("erroUsuario");
+    const erroS = document.getElementById("erroSenha");
+    const sucesso = document.getElementById("sucesso");
+    const geral = document.getElementById("mensagemErroGeral");
+
+
+    [inputUser, inputPass].forEach(input => {
+        input.addEventListener("keydown", (e) => {
+            if (e.key === " " || e.keyCode === 32) e.preventDefault();
+        });
+    });
+
+
+    btnOlho.addEventListener("click", () => {
+        const type = inputPass.type === "password" ? "text" : "password";
+        inputPass.type = type;
+        btnOlho.classList.toggle("fa-eye");
+        btnOlho.classList.toggle("fa-eye-slash");
+    });
+
+
+    function validarProvedorEmail(email) {
+
+        const regex = /^[^\s@]+@(gmail|hotmail|outlook|yahoo)\.(com|com\.br)$/i;
+        return regex.test(email);
+    }
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        
+        let temErro = false;
+
+
+        if (!validarProvedorEmail(inputUser.value.trim())) {
+            erroU.textContent = "Use um e-mail válido (Gmail, Hotmail, Outlook ou Yahoo).";
+            erroU.classList.add("show");
+            temErro = true;
+        } else {
+            erroU.classList.remove("show");
+        }
+
+
+        if (inputPass.value.length < 6) {
+            erroS.textContent = "A senha deve ter no mínimo 6 dígitos.";
+            erroS.classList.add("show");
+            temErro = true;
+        } else {
+            erroS.classList.remove("show");
+        }
+
+        if (temErro) {
+            geral.textContent = "Dados inválidos. Verifique os campos.";
+            sucesso.classList.remove("show");
+        } else {
+            geral.textContent = "";
+            sucesso.classList.add("show");
+            form.reset();
+            // Resetar o ícone do olho
+            inputPass.type = "password";
+            btnOlho.className = "fa-regular fa-eye toggle-password";
+            
+            setTimeout(() => sucesso.classList.remove("show"), 3000);
+        }
+    });
+</script>
+
+</body>
+</html>

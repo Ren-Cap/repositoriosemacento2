@@ -1,0 +1,123 @@
+Mais atividades de banco de dados
+
+1. Escreva a instrução SQL que construa a base de dados apresentada no modelo de dados
+
+CREATE TABLE cargo (
+    id_cargo INTEGER PRIMARY KEY,
+    car_descricao VARCHAR(50),
+    car_salario DECIMAL(12,2)
+);
+
+CREATE TABLE departamento (
+    id_departamento INTEGER PRIMARY KEY,
+    dep_descricao VARCHAR(50),
+    dep_telefone VARCHAR(15)
+);
+
+CREATE TABLE empregado (
+    id_empregado INTEGER PRIMARY KEY,
+    id_cargo INTEGER,
+    id_departamento INTEGER,
+    id_gerente INTEGER,
+    emp_nome VARCHAR(80),
+    emp_data TIMESTAMP,
+    emp_salario DECIMAL(12,2),
+    emp_comissao DECIMAL(12,2),
+
+    FOREIGN KEY (id_cargo) REFERENCES cargo(id_cargo),
+    FOREIGN KEY (id_departamento) REFERENCES departamento(id_departamento),
+    FOREIGN KEY (id_gerente) REFERENCES empregado(id_empregado)
+);
+
+2. Inclua 5 registros em cada tabela, inclusive o funcionário abaixo:
+Nome: Zé Carioca
+Cargo: 102 - Aprendiz
+Data de Inicio: Hoje
+Salário: 200
+Departamento: 1002 - Desenvolvimento
+
+INSERT INTO cargo VALUES
+(101, 'Programador', 2000),
+(102, 'Aprendiz', 800),
+(103, 'Gerente', 5000),
+(104, 'Analista', 3000),
+(105, 'Suporte', 1500);
+
+INSERT INTO departamento VALUES
+(1002, 'Desenvolvimento', '9999-2222');
+
+INSERT INTO empregado VALUES
+(1, 102, 1002, NULL, 'Zé Carioca', '2010-01-01', 200, 50),
+(2, 101, 1002, NULL, 'Ana', '2015-05-10', 2000, 200),
+(3, 103, 1002, NULL, 'Carlos', '2012-03-20', 5000, 500),
+(4, 104, 1002, NULL, 'Marina', '2018-07-15', 3000, 300),
+(5, 105, 1002, NULL, 'João', '2020-09-01', 1500, 150);
+
+3. Atualize o cargo do Zé Carioca para Programador.
+
+UPDATE empregado
+SET id_cargo = 101
+WHERE emp_nome = 'Zé Carioca';
+
+4. Atualize em todos os registros a data de início para ‘23/04/2026’.]
+
+UPDATE empregado
+SET emp_data = '2026-04-23';
+
+5. Exclua os dados do Zé Carioca da Tabela.
+
+DELETE FROM empregado
+WHERE emp_nome = 'Zé Carioca';
+
+6. Atualize todos os salários com base no cálculo: salário atual * 1.4 + 200.
+
+UPDATE empregado
+SET emp_salario = emp_salario * 1.4 + 200;
+
+7. Atualize o campo comissão de todos os empregados com base na fórmula: salário atual / 2 +
+100.
+
+UPDATE empregado
+SET emp_salario = emp_salario / 2 + 100;
+
+8. Atualize o valor da comissão de todos os empregados com base na fórmula: comissão =
+45.6% do salário atual.
+
+UPDATE empregado
+SET emp_comissao = emp_salario * 0.456;
+
+9. Selecione o nome, salário, comissão e salário + comissão da tabela EMPREGADO.
+
+SELECT emp_nome, emp_salario, emp_comissao,
+(emp_salario + emp_comissao) AS total
+FROM empregado;
+
+10. Selecione o nome, salário, comissão e salário + comissão da tabela EMPREGADO
+selecionando apenas os empregados que tenham comissão.
+
+SELECT emp_nome,
+(emp_salario + emp_comissao) AS salario_total
+FROM empregado;
+
+11. Selecione o nome, salário mensal e salário hora (salário/220) da tabela EMPREGADO.
+
+SELECT emp_nome, emp_salario
+FROM empregado
+WHERE emp_salario > 2000;
+
+12. Trunque o valor da divisão acima para quatro casas decimais. (utilize o comando TRUNC)
+
+SELECT emp_nome, TRUNC(emp_salario / 3, 4)
+FROM empregado;
+
+13. Arredonde o valor da divisão da questão 12 para 4 casas decimais. (utilize o comando
+AROUND)
+
+SELECT emp_nome, ROUND(emp_salario / 3, 4)
+FROM empregado;
+
+14. Quais os empregados ganham entre 500 e 1500? (utilize o comando BETWEEN)
+
+SELECT emp_nome, emp_salario
+FROM empregado
+WHERE emp_salario BETWEEN 500 AND 1500;

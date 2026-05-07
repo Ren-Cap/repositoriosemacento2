@@ -1,0 +1,111 @@
+Avaliação
+
+A escola Pimpolho deseja informatizar o controle de eventos dos seus alunos. Para isso precisará desenvolver um modulo de inscrição do evento. O módulo deve ser simples e utilizável para eventos diários da escola, não havendo necessidade de se cadastrar uma programação para o evento. Para o aluno é importante registrar nome, CPF, RG, data nascimento, endereço, telefone. Para evento é importante registrar nome, data, hora inicio e hora fim. Um aluno pode participar de mais de um evento por dia, e um evento terá diversos alunos.  
+
+ 
+
+Relatórios que deverão ser gerados a partir desta modelagem: 
+
+* Lista de alunos por eventos em ordem alfabética de evento e nome do aluno; 
+
+ 
+
+Questão 1. (1,5) Elabore um modelo de dados que represente um modelo de dados para o problema descrito anteriormente. Represente as chaves primárias e estrangeiras, os principais atributos, as integridades referenciais e a obrigatoriedade/ opcionalidade dos relacionamentos. 
+
+ 
+
+Questão 2. (1,5) Escreva uma instrução SQL que crie as entidades da base de dados do modelo elaborado, obedecendo as regras de integridade apresentadas no modelo. 
+
+CREATE TABLE aluno (
+    id_aluno SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(14) NOT NULL UNIQUE,
+    rg VARCHAR(20) NOT NULL,
+    data_nascimento DATE NOT NULL,
+    endereco VARCHAR(200),
+    telefone VARCHAR(20)
+);
+
+CREATE TABLE evento (
+    id_evento SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    data DATE NOT NULL,
+    hora_inicio TIME NOT NULL,
+    hora_fim TIME NOT NULL
+);
+
+CREATE TABLE inscricao (
+    id_aluno INT,
+    id_evento INT,
+
+    PRIMARY KEY (id_aluno, id_evento),
+
+    FOREIGN KEY (id_aluno) REFERENCES aluno(id_aluno)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+
+    FOREIGN KEY (id_evento) REFERENCES evento(id_evento)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+ 
+
+Questão 3. (1,0) Escreva uma instrução SQL que insira 3 registros em algumas das entidades elaboradas. Escreva essa sequência de forma a evitar que a integridade referencial do banco seja infringida.  
+
+ INSERT INTO aluno (nome, cpf, rg, data_nascimento)
+VALUES 
+('João Silva', '11111111111', 'MG123', '2005-01-01'),
+('Maria Souza', '22222222222', 'SP456', '2006-02-02'),
+('Carlos Lima', '33333333333', 'RJ789', '2004-03-03');
+
+INSERT INTO evento (nome, data, hora_inicio, hora_fim)
+VALUES 
+('Feira', '2026-05-10', '08:00', '12:00');
+
+INSERT INTO inscricao (id_aluno, id_evento)
+VALUES 
+(1,1),
+(2,1),
+(3,1);
+
+Questão 4. (1,0) Escreva uma instrução SQL que altere um registro de uma entidade do modelo criado; 
+
+update aluno
+set nome = 'Petter Parker'
+where id_aluno = 1
+
+update aluno
+set nome = 'Mary Janne'
+where id_aluno = 2
+
+update aluno
+set nome = 'Isaac'
+where id_aluno = 3
+
+Questão 5. (1,0) Escreva uma instrução SQL que altere o nome de uma entidade criada a partir do modelo; 
+
+alter table aluno 
+rename to estudantes
+
+Questão 6. (1,0) Escreva as instruções SQL que elabore os relatórios descritos na apresentação do problema;  
+
+ SELECT 
+    e.nome AS evento,
+    s.nome AS estudantes
+FROM inscricao i
+JOIN estudantes s ON i.id_aluno = s.id_aluno
+JOIN evento e ON i.id_evento = e.id_evento
+ORDER BY e.nome, s.nome;
+
+Questão 7. (1,0) Escreva uma instrução SQL que exclua todos os registros de uma entidade. 
+
+ DELETE FROM estudantes;
+
+Questão 8. (1,0) Escreva uma instrução SQL que adicione o atributo Teste: Varchar (30) na segunda entidade criada do modelo; 
+
+ALTER TABLE evento
+ADD COLUMN teste VARCHAR(30);
+
+Questão 9. (1,0) Escreva uma instrução SQL que exclua uma entidade de seu modelo. 
+
+DROP TABLE inscricao;

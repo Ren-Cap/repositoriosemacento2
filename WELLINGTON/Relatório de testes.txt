@@ -1,0 +1,82 @@
+										Relatório de testes
+
+
+
+ 	1. Objetivo dos Testes:
+
+
+
+  O objetivo dos testes é verificar se a calculadora está funcionando corretamente em todas as operações (soma, subtração, multiplicação e divisão), além de conferir se os resultados aparecem corretamente e sem apresentar erros durante o uso.
+
+
+
+	2. Metodologia de Teste:
+
+
+
+  A metodologia será baseada em testes manuais, onde serão digitados vários valores diferentes nos campos para conferir se os resultados estão corretos, incluindo também testes com valores errados, vazios ou incompletos.
+
+
+
+ 	3. Escopo e Testes
+
+
+
+  O escopo dos testes envolve os campos onde o usuário digita os números, os botões das operações e a área onde o resultado aparece, focando principalmente no funcionamento da calculadora.
+
+
+
+ 	4. Tipos de Testes Aplicados
+
+
+  Os testes incluem verificar se as contas funcionam corretamente, se os dados digitados são válidos, se a calculadora é fácil de usar e também como ela reage quando acontece algum erro.
+
+
+
+	5. Forma de Execução
+
+
+
+   A execução dos testes será feita no navegador, inserindo números nos campos e clicando nos botões das operações para ver se o resultado exibido está correto.
+
+
+
+ 	6. Ambiente de Teste
+
+
+
+ O ambiente de teste será um computador com navegadores como Chrome ou Firefox, rodando o arquivo da calculadora diretamente, sem precisar de internet.
+
+
+
+ 	7. Papéis e Responsabilidades
+
+
+
+ O testador será responsável por usar a calculadora e verificar se existe algum problema, enquanto o desenvolvedor será responsável por corrigir os erros encontrados.
+
+
+
+ 	8. Riscos e Contingências
+
+
+
+ Os riscos incluem o usuário digitar valores inválidos, deixar campos vazios ou tentar dividir por zero, o que pode gerar resultados incorretos ou inesperados.
+
+
+
+ 	9. Ferramentas de Teste
+
+
+
+  Os riscos incluem o usuário digitar valores inválidos, deixar campos vazios ou tentar dividir por zero, o que pode gerar resultados incorretos ou inesperados.
+
+
+
+ 	10. Métricas de Qualidade
+
+
+
+  As métricas de qualidade vão analisar se as contas estão corretas, quantos erros aparecem durante os testes e se a calculadora responde de forma rápida e sem travar.
+
+	

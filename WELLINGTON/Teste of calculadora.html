@@ -1,0 +1,147 @@
+<html>
+
+<head>
+    <title>Calculadora</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculator {
+            text-align: center;
+        }
+        .inputs {
+            margin-bottom: 10px;
+        }
+        .inputs input {
+            margin: 0 5px;
+        }
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <h1>Calculadora</h1>
+        <p>Calcule suas operações.</p>
+
+        <div class="inputs">
+            <input id="n1" type="number">
+            <input id="n2" type="number">
+            <input id="esperado" type="number" placeholder="Resultado esperado">
+        </div>
+
+        <div class="buttons">
+            <button onclick="Adicionar()">+</button>
+            <button onclick="Diminuir()">-</button>
+            <button onclick="Multiplicar()">X</button>
+            <button onclick="Dividir()">o|o</button>
+            <button onclick="Porcentagem()">%</button>
+            <button onclick="testarAdicionar()">Testar +</button>
+            <button onclick="testarDiminuir()">Testar -</button>
+            <button onclick="testarMultiplicar()">Testar *</button>
+            <button onclick="testarDividir()">Testar /</button>
+            <button onclick="testarPorcentagem()">Testar %</button>
+        </div>
+
+        <div id="resultado">O resultado aparecerá aqui</div>
+    </div>
+
+    <script>
+        function Adicionar() {
+            let valor1 = parseFloat(document.getElementById("n1").value);
+            let valor2 = parseFloat(document.getElementById("n2").value);
+            document.getElementById("resultado").innerHTML = valor1 + valor2;
+        }
+
+        function Diminuir() {
+            let valor1 = parseFloat(document.getElementById("n1").value);
+            let valor2 = parseFloat(document.getElementById("n2").value);
+            document.getElementById("resultado").innerHTML = valor1 - valor2;
+        }
+
+        function Multiplicar() {
+            let valor1 = parseFloat(document.getElementById("n1").value);
+            let valor2 = parseFloat(document.getElementById("n2").value);
+            document.getElementById("resultado").innerHTML = valor1 * valor2;
+        }
+
+        function Dividir() {
+            let valor1 = parseFloat(document.getElementById("n1").value);
+            let valor2 = parseFloat(document.getElementById("n2").value);
+            document.getElementById("resultado").innerHTML = valor1 / valor2;
+        }
+
+        function Porcentagem() {
+            let valor1 = parseFloat(document.getElementById("n1").value);
+            let valor2 = parseFloat(document.getElementById("n2").value);
+            document.getElementById("resultado").innerHTML = (valor1 / 100) * valor2;
+        }
+            /// Testes ///
+        function testarAdicionar() {
+            Adicionar();
+            let resultado = parseFloat(document.getElementById("resultado").innerHTML);
+            let esperado = parseFloat(document.getElementById("esperado").value);
+            if (resultado !== esperado) {
+                alert("Adição falhou!!!!!!");
+            } else {
+                alert("Adição funcionou :3");
+            }
+        }
+
+        function testarDiminuir() {
+            Diminuir();
+            let resultado = parseFloat(document.getElementById("resultado").innerHTML);
+            let esperado = parseFloat(document.getElementById("esperado").value);
+            if (resultado !== esperado) {
+                alert("Subtração falhou!!!!!!");
+            } else {
+                alert("Subtração funcionou :3");
+            }
+        }
+
+        function testarMultiplicar() {
+            Multiplicar();
+            let resultado = parseFloat(document.getElementById("resultado").innerHTML);
+            let esperado = parseFloat(document.getElementById("esperado").value);
+            if (resultado !== esperado) {
+                alert("Multiplicação falhou!!!!!!");
+            } else {
+                alert("Multiplicação funcionou :3");
+            }
+        }
+
+        function testarDividir() {
+            Dividir();
+            let resultado = parseFloat(document.getElementById("resultado").innerHTML);
+            let esperado = parseFloat(document.getElementById("esperado").value);
+            if (resultado !== esperado) {
+                alert("Divisão falhou!!!!!!");
+            } else {
+                alert("Divisão funcionou :3");
+            }
+        }
+
+        function testarPorcentagem() {
+            Porcentagem();
+            let resultado = parseFloat(document.getElementById("resultado").innerHTML);
+            let esperado = parseFloat(document.getElementById("esperado").value);
+            if (resultado !== esperado) {
+                alert("Porcentagem falhou!!!!!!");
+            } else {
+                alert("Porcentagem funcionou :3");
+            }
+        }
+    </script>
+</body>
+
+</html>

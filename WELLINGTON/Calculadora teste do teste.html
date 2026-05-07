@@ -1,0 +1,104 @@
+//// Calculadora Bombàstica ////
+<html>
+ 
+<head>
+    <title>Calculadora</title>
+ 
+</head>
+ 
+<body>
+    <input id="num1" type="number">
+    <input id="num2" type="number">
+    <button onclick="somar()">Somar</button>
+    <button onclick="subtrair()">Subtrair</button>
+    <button onclick="dividir()">Dividir</button>
+    <button onclick="multiplicação()">Multiplicação</button>
+    <button onclick="testardiv()">Teste se o resultado vai aparecer</button>
+    <button onclick="testarinput1()">Teste se o input1 existe</button>
+    <button onclick="testarinput2()">Teste se o input2 existe</button>
+    <p id="resultado"></p>
+</body>
+<script>
+    function somar() {
+        const n1 = Number(document.getElementById("num1").value)
+        const n2 = Number(document.getElementById("num2").value)
+ 
+       
+            document.getElementById("resultado").textContent =
+                "Resultado: " + (n1 + n2);
+        }
+        function subtrair() {
+            const n1 =  document.getElementById("num1").value
+            const n2 = document.getElementById("num2").value
+ 
+           
+                document.getElementById("resultado").textContent =
+                    "Resultado: " + (n1 - (n2));
+           
+ 
+        }
+         function dividir() {
+        const n1 = document.getElementById("num1").value
+        const n2 = document.getElementById("num2").value
+ 
+            document.getElementById("resultado").textContent =
+                "Resultado: " + (n1 / n2);
+       
+        if (n2 == 0){
+            document.getElementById("resultado").textContent =
+                "Não pode divisão por zero amigo";
+       
+    }
+}
+     function multiplicação() {
+        const n1 = document.getElementById("num1").value
+        const n2 = document.getElementById("num2").value
+ 
+       
+            document.getElementById("resultado").textContent =
+                "Resultado: " + (n1 * n2);
+       
+    }
+    /// Testes ///
+    function testardiv(){
+        const n1 = document.getElementById("num1").value
+        const n2 = document.getElementById("num2").value
+ 
+        if (resultado.textContent = "Resultado:" + (n1 + n2) || "Resultado:" + (n1 - (n2)) || "Resultado:" + (n1 * n2) || "Resultado:" + (n1 / n2) )
+        alert("A div existe!!!!!!!")
+    else {
+        alert("a div não existe")
+    }
+ 
+    }
+    function testarinput1() {
+        const input1 = document.querySelector("#num1")
+ 
+        if (input1) {
+            alert("o input existe!!!!!!")
+ 
+        }
+ 
+        else {
+            alert("o input não existe")
+        }
+    }
+   
+    function testarinput2() {
+        const input2 = document.querySelector("#num2")
+ 
+        if (input2) {
+            alert("o input existe!!!!!!")
+ 
+        }
+ 
+        else {
+            alert("o input não existe")
+        }
+    }
+ 
+ 
+</script>
+ 
+</html>
+ /// Fim ///
